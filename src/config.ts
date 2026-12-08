@@ -1,5 +1,5 @@
 export const SERVER_NAME = "beatapi-seedance-3-mcp";
-export const SERVER_VERSION = '1.0.0';
+export const SERVER_VERSION = '1.1.0';
 export const DEFAULT_BASE_URL = 'https://api.beatapi.io';
 export const DEFAULT_MODEL = "seedance-2.5";
 export const MODEL_ENDPOINT = "/v1/videos/tasks";

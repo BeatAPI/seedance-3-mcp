@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/banner.svg" alt="Seedance 3.0 / Seedance 3 MCP Server by BeatAPI" width="100%" />
+</p>
+
 # Seedance 3.0 / Seedance 3 API MCP Server — Claude, Cursor & Windsurf (by BeatAPI)
 
 [![CI](https://github.com/BeatAPI/seedance-3-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/BeatAPI/seedance-3-mcp/actions/workflows/ci.yml)
@@ -22,7 +26,7 @@ flowchart LR
   B -->|"Optional local media"| C["POST /v1/files"]
   C -->|"Public HTTPS URL"| B
   B -->|"Idempotency-Key + model=seedance-2.5"| D["POST /v1/videos/tasks"]
-  D -->|"task_id"| E["Poll GET /v1/tasks/{id}"]
+  D -->|"task_id"| E["Poll GET /v1/tasks/{id} or Webhook"]
   E -->|"succeeded"| F["MP4 Video URL + Usage Receipt"]
   E -->|"failed / moderated"| G["100% Automatic Refund"]
 ```
@@ -116,6 +120,21 @@ docker run --rm -p 8000:8000 -e MCP_TRANSPORT=http -e BEATAPI_API_KEY="$BEATAPI_
 - *"Generate a 5-second 720p 16:9 video of a ceramicist shaping wet clay in warm morning studio light using `seedance3_text_to_video`."*
 - *"Upload `./keyframe.png` with `seedance3_upload_file`, then animate it into a cinematic 5-second dolly-in shot via `seedance3_image_to_video`."*
 - *"Poll task `tsk_12345` with `seedance3_get_task` (`wait_until_done: true`) and return the final MP4 URL."*
+
+## Production Prompt & Workflow Cookbook (Seedance 2.5 / Seedance 3 Watchlist)
+
+Take advantage of ByteDance Seedance 2.5's **two-tier cost workflow** (`seedance-2.5-flash` drafts → `seedance-2.5` final renders) and **audio-only reference support**:
+
+### Recipe 1: Two-Stage Budget Workflow (Save ~38% During Storyboarding)
+1. Iterate camera blocking and pacing with `model: "seedance-2.5-flash"`, `resolution: "480p"` (**$0.0597/sec**, ~$0.48 per 8s test).
+2. Lock the winning seed and prompt, then promote to `model: "seedance-2.5"`, `resolution: "1080p"` or `"4K"` for final delivery.
+
+### Recipe 2: Audio-Driven Music / Voiceover Video (No Visual Ref Required)
+- Unlike models that reject audio-only references, live `seedance-2.5` allows `reference_audios` without an accompanying image or video:
+  > *"Cut kinetic neon street choreography and raindrop macro ripples in sync with the percussion transients in `@audio1`. Anamorphic 21:9 framing."*
+
+### Recipe 3: Same-Endpoint Edit & Extend for Long-Form Continuity
+- Use `task_type: "edit"` to relight or swap props in an existing take, or `task_type: "extend"` with `aspect_ratio: "adaptive"` to push a 10s hero shot up to a cohesive 20–30s sequence.
 
 ## Raw BeatAPI REST Equivalent
 
