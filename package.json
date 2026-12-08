@@ -1,0 +1,60 @@
+{
+  "name": "@beatapi/seedance-3-mcp",
+  "version": "1.0.0",
+  "description": "BeatAPI MCP server for Seedance 3: Seedance 3 watchlist integration running today on BeatAPI live Seedance 2.5 & 2.5 Flash (up to 4K, 30s, 50 omni refs, edit & extend).",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "seedance-3-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc && chmod +x dist/index.js",
+    "dev": "tsx src/index.ts",
+    "start": "node dist/index.js",
+    "start:http": "node dist/index.js --http",
+    "test": "npm run build && node --test test/server.test.mjs",
+    "prepare": "npm run build"
+  },
+  "keywords": [
+    "seedance-3",
+    "seedance-3-api",
+    "seedance-2-5",
+    "bytedance",
+    "ai-video-generation",
+    "text-to-video",
+    "image-to-video",
+    "beatapi",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "claude",
+    "cursor"
+  ],
+  "author": "BeatAPI <support@beatapi.io>",
+  "license": "MIT",
+  "homepage": "https://beatapi.io/seedance-2.5-api",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BeatAPI/seedance-3-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/BeatAPI/seedance-3-mcp/issues"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}

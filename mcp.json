@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "seedance-3": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "github:BeatAPI/seedance-3-mcp"
+      ],
+      "env": {
+        "BEATAPI_API_KEY": "sk-your-beatapi-key"
+      }
+    }
+  }
+}
