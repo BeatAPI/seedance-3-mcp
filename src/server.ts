@@ -39,7 +39,7 @@ async function submit(client: BeatApiClient, payload: Record<string, unknown>, w
   return okJson(summarize(await client.pollUntilDone(created.id, timeout)));
 }
 
-export function createMcpServer(options?: { apiKey?: string; baseUrl?: string }): McpServer {
+export function createMcpServer(options?: { apiKey?: string; baseUrl?: string; localUploads?: boolean }): McpServer {
   const client = new BeatApiClient(options);
   const server = new McpServer({ name: SERVER_NAME, version: SERVER_VERSION });
 
@@ -214,14 +214,16 @@ export function createMcpServer(options?: { apiKey?: string; baseUrl?: string })
     },
   );
 
-  server.tool(
-    'seedance3_upload_file',
-    'Upload a local image, video, or audio file to BeatAPI POST /v1/files and get back a public HTTPS URL.',
-    { file_path: z.string().min(1) },
-    async (args) => {
-      try { return okJson(await client.uploadFile(args.file_path)); } catch (e) { return errJson(e); }
-    },
-  );
+  if (options?.localUploads !== false) {
+    server.tool(
+      'seedance3_upload_file',
+      'Upload a local image, video, or audio file to BeatAPI POST /v1/files and get back a public HTTPS URL.',
+      { file_path: z.string().min(1) },
+      async (args) => {
+        try { return okJson(await client.uploadFile(args.file_path)); } catch (e) { return errJson(e); }
+      },
+    );
+  }
 
   server.tool(
     'seedance3_pricing_and_specs',

@@ -50,7 +50,7 @@ export class BeatApiClient {
     const key = resolveApiKey(this.apiKeyOverride);
     if (!key) {
       throw new BeatApiError(
-        'BEATAPI_API_KEY is not set. Generate a Bearer key at https://beatapi.io/dashboard/api-keys and set BEATAPI_API_KEY in your MCP server env.',
+        'BEATAPI_API_KEY is not set. Generate a Bearer key at https://beatapi.io/dashboard/apikeys and set BEATAPI_API_KEY in your MCP server env.',
         401,
         'missing_api_key',
       );
@@ -107,7 +107,7 @@ export class BeatApiClient {
       if (Date.now() >= deadline) {
         return { ...latest, poll_timed_out: true };
       }
-      const waitSec = Math.max(4, Math.min(20, Number(latest.poll_after_seconds) || 6));
+      const waitSec = Math.max(1, Number(latest.poll_after_seconds) || 6);
       await new Promise((r) => setTimeout(r, waitSec * 1000));
       latest = await this.getTask(taskId);
     }

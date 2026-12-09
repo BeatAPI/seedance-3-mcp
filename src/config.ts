@@ -1,5 +1,5 @@
 export const SERVER_NAME = "beatapi-seedance-3-mcp";
-export const SERVER_VERSION = '1.1.0';
+export const SERVER_VERSION = '1.2.0';
 export const DEFAULT_BASE_URL = 'https://api.beatapi.io';
 export const DEFAULT_MODEL = "seedance-2.5";
 export const MODEL_ENDPOINT = "/v1/videos/tasks";
@@ -73,7 +73,7 @@ export const MODEL_SPECS = {
   ],
   "livePageUrl": "https://beatapi.io/seedance-2.5-api",
   "modelsDirectoryUrl": "https://beatapi.io/models",
-  "apiKeysUrl": "https://beatapi.io/dashboard/api-keys"
+  "apiKeysUrl": "https://beatapi.io/dashboard/apikeys"
 } as const;
 
 export function resolveBaseUrl(override?: string): string {

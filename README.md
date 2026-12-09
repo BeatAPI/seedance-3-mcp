@@ -10,13 +10,15 @@
 [![MCP Compatible](https://img.shields.io/badge/MCP-1.0%20Compatible-22c55e?style=flat-square)](https://modelcontextprotocol.io)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
 
+**[Connect to Hosted MCP](https://beatapi.io/mcp)** in any Streamable HTTP client with a private Bearer credential, or run this local MCP server for model-specific tools and offline pricing inspection. [Client setup guide](https://docs.beatapi.io/integrations/mcp)
+
 > **Watchlist Notice:** ByteDance has not published a public Seedance 3.0 API yet. This repository does not fabricate Seedance 3 specs or pricing: it ships production-tested integrations targeting BeatAPI’s live **Seedance 2.5** (`seedance-2.5`) and **Seedance 2.5 Flash** (`seedance-2.5-flash`) endpoints today, with a configurable `BEATAPI_MODEL` override ready for Day-0 switching when Seedance 3 launches.
 
 Production-ready **TypeScript Model Context Protocol (MCP) server** for **Seedance 3.0 / Seedance 3** on BeatAPI (`POST /v1/videos/tasks`, default live route `seedance-2.5`). Supports both **stdio** (Claude Desktop, Claude Code, Cursor, Windsurf, Cline, Glama) and **Streamable HTTP** (`/mcp`) with built-in `Idempotency-Key` protection, local file uploads via `POST /v1/files`, and zero-key offline pricing inspection.
 
 - **Live Model Page & Playground:** [beatapi.io/seedance-2.5-api](https://beatapi.io/seedance-2.5-api)
 - **All BeatAPI Models:** [beatapi.io/models](https://beatapi.io/models)
-- **Get a BeatAPI API Key:** [beatapi.io/dashboard/api-keys](https://beatapi.io/dashboard/api-keys)
+- **Get a BeatAPI API Key:** [beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys)
 
 ## Architecture
 
@@ -99,7 +101,7 @@ git clone https://github.com/BeatAPI/seedance-3-mcp.git
 cd seedance-3-mcp
 npm install && npm test
 BEATAPI_API_KEY=sk-your-key npm start            # stdio transport (default)
-BEATAPI_API_KEY=sk-your-key npm run start:http   # Streamable HTTP at http://localhost:8000/mcp
+npm run start:http   # Streamable HTTP at http://localhost:8000/mcp
 ```
 
 ### 4. Docker (stdio & HTTP)
@@ -111,7 +113,7 @@ docker build -t beatapi-seedance-3-mcp .
 docker run --rm -i -e BEATAPI_API_KEY="$BEATAPI_API_KEY" beatapi-seedance-3-mcp
 
 # Streamable HTTP mode (remote gateways)
-docker run --rm -p 8000:8000 -e MCP_TRANSPORT=http -e BEATAPI_API_KEY="$BEATAPI_API_KEY" beatapi-seedance-3-mcp
+docker run --rm -p 127.0.0.1:8000:8000 -e MCP_TRANSPORT=http beatapi-seedance-3-mcp
 ```
 
 ## Example Agent Prompts
@@ -156,7 +158,7 @@ curl -sS -X POST "https://api.beatapi.io/v1/videos/tasks" \
 
 | Environment Variable | Default | Purpose |
 | --- | --- | --- |
-| `BEATAPI_API_KEY` | *(required for generation)* | Bearer key from [beatapi.io/dashboard/api-keys](https://beatapi.io/dashboard/api-keys). `seedance3_pricing_and_specs` works with no key. |
+| `BEATAPI_API_KEY` | *(required for generation)* | Bearer key from [beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys). `seedance3_pricing_and_specs` works with no key. |
 | `BEATAPI_MODEL` | `seedance-2.5` | Runtime model override for Day-0 switching (live options: `seedance-2.5`, `seedance-2.5-flash`, `seedance-2`, `seedance-2-fast`). |
 | `BEATAPI_BASE_URL` | `https://api.beatapi.io` | BeatAPI gateway base URL. |
 | `MCP_TRANSPORT` | `stdio` | Set to `http` (or pass `--http`) to serve Streamable HTTP MCP at `/mcp`. |
@@ -178,7 +180,7 @@ curl -sS -X POST "https://api.beatapi.io/v1/videos/tasks" \
 
 | HTTP Status | Meaning | How to Fix |
 | --- | --- | --- |
-| `401 Unauthorized` | Missing or invalid `BEATAPI_API_KEY` | Generate or rotate your Bearer key at [beatapi.io/dashboard/api-keys](https://beatapi.io/dashboard/api-keys). |
+| `401 Unauthorized` | Missing or invalid `BEATAPI_API_KEY` | Generate or rotate your Bearer key at [beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys). |
 | `402 Payment Required` | Insufficient USD balance for selected tier | Top up your BeatAPI balance; failed jobs are refunded automatically. |
 | `413 / 415` | Upload file exceeds size limit or unsupported MIME | Keep images/audio ≤ 50 MB and videos ≤ 100 MB; send raw bytes with exact `Content-Type` & `Content-Length`. |
 | `422 Unprocessable Entity` | Parameter outside live model contract | Verify resolution, aspect ratio, duration, and reference counts against the live model spec. |
@@ -215,6 +217,9 @@ Runs strict TypeScript compilation (`tsc`) plus an end-to-end stdio JSON-RPC int
 
 ## Related BeatAPI Projects
 
+- **Using Seedance 2.5 in Claude (MCP Guide):** [beatapi.io/blog/how-to-use-seedance-2-5-in-claude](https://beatapi.io/blog/how-to-use-seedance-2-5-in-claude)
+- **Seedance 2.5 n8n Video Automation Tutorial:** [beatapi.io/blog/seedance-2-5-n8n-video-automation](https://beatapi.io/blog/seedance-2-5-n8n-video-automation)
+- **Seedance 2.5 API Pricing & Guide:** [beatapi.io/blog/seedance-2-5-api-pricing](https://beatapi.io/blog/seedance-2-5-api-pricing) · [beatapi.io/blog/seedance-2-5-guide](https://beatapi.io/blog/seedance-2-5-guide)
 - **Live BeatAPI Model Page & Playground:** [beatapi.io/seedance-2.5-api](https://beatapi.io/seedance-2.5-api)
 - **Seedance 2.5 Flash API:** [beatapi.io/seedance-2.5-flash-api](https://beatapi.io/seedance-2.5-flash-api)
 - **BeatAPI Model Directory:** [beatapi.io/models](https://beatapi.io/models)

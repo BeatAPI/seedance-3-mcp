@@ -1,7 +1,7 @@
 {
   "name": "seedance-3-mcp",
   "description": "BeatAPI MCP server for Seedance 3 (live seedance-2.5) in Cursor, Claude, Windsurf, and any MCP client.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "author": {
     "name": "BeatAPI",
     "url": "https://beatapi.io"

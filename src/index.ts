@@ -14,12 +14,6 @@ function extractApiKey(req: http.IncomingMessage): string | undefined {
   if (typeof auth === 'string' && auth.toLowerCase().startsWith('bearer ')) return auth.slice(7).trim() || undefined;
   const xk = req.headers['x-api-key'];
   if (typeof xk === 'string' && xk.trim()) return xk.trim();
-  if (req.url) {
-    try {
-      const q = new URL(req.url, 'http://localhost').searchParams;
-      return (q.get('apiKey') ?? q.get('beatapi_api_key'))?.trim() || undefined;
-    } catch { /* ignore */ }
-  }
   return undefined;
 }
 
@@ -44,7 +38,7 @@ async function runHttp() {
       let body: unknown;
       try { body = chunks.length ? JSON.parse(Buffer.concat(chunks).toString('utf8')) : undefined; }
       catch { res.writeHead(400, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ error: 'Invalid JSON' })); return; }
-      const server = createMcpServer({ apiKey: extractApiKey(req) });
+      const server = createMcpServer({ apiKey: extractApiKey(req) ?? '', localUploads: false });
       const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined });
       try {
         await server.connect(transport);

@@ -1,6 +1,6 @@
 {
   "name": "@beatapi/seedance-3-mcp",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "BeatAPI MCP server for Seedance 3: Seedance 3 watchlist integration running today on BeatAPI live Seedance 2.5 & 2.5 Flash (up to 4K, 30s, 50 omni refs, edit & extend).",
   "type": "module",
   "main": "dist/index.js",
@@ -63,5 +63,9 @@
     "@types/node": "^22.15.0",
     "tsx": "^4.19.3",
     "typescript": "^5.8.2"
-  }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "mcpName": "io.github.BeatAPI/seedance-3-mcp"
 }
